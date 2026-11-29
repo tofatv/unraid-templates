@@ -26,7 +26,7 @@
   <Screenshot>https://raw.githubusercontent.com/tofatv/unraid-templates/main/screenshots/appletv.jpg</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/tofatv/unraid-templates/main/screenshots/console.jpg</Screenshot>
 
-  <Overview>tofa is a media server for your movies and shows. One container runs everything, including its own database and automatic backups. Point it at your media, claim it with your tofa account, and watch on the web, Apple TV, iPhone, iPad, Android TV, and Windows.&#xD;
+  <Overview>tofa is a media server for your movies and shows. One container runs everything, including its own database and automatic backups. Point it at your media, claim it with your tofa account, and watch on the web, Apple TV, iPhone and iPad, Android TV, Android phone and tablet, Mac, Windows and Linux, Roku, and Fire TV.&#xD;
 &#xD;
 First start: open http://[your-server]:33333 from a device on your network and sign in to claim the server.&#xD;
 &#xD;
@@ -40,26 +40,22 @@ tofa is in beta and needs a tofa account. Sign up at https://tofa.tv.</Overview>
   <License>Proprietary, free to use during beta</License>
   <Beta>true</Beta>
   <MinVer>6.10</MinVer>
-  <Date>2026-07-31</Date>
+  <Date>2026-11-22</Date>
   <Changes>
-### 2026-07-30 (0.9.25)
-- Fixed pixelated playback when converting at Original quality, especially 4K files on NVIDIA systems.
-- Discover rows can now be added to your home screen from Settings, alongside genre rows.
-- The Apple TV app can request lossless multichannel FLAC audio or Dolby Atmos when a file includes them.
+### 0.14.0
+- Background work has one home now, Settings, Background work. Background hours decide when heavy work such as seek previews, intro detection and Zoom to Fill runs, and Speed on the Libraries page decides how hard it works. Pause while someone watches and Pause while someone browses live there too.
+- Setup is easier to follow: Your server keeps the basics (time zone, updates, hardware transcoding, watching folders), and a new Background work step covers what to prepare, Background hours (with an on and off switch) and Speed. If your server was already set up, both steps open once more from Home so you can look at them. Nothing changes until you press Continue, and Keep as is leaves everything as it was. Servers that never chose Background hours keep running background work at any time until you pick hours.
+- Seek previews and intro detection for a whole library no longer keep a new server busy for hours. What people are watching goes first, at any hour: the episode you are on and the next two, and new films someone played. The rest waits for Background hours, which new servers set to 01:00 to 07:00. If the server misses its hours two nights in a row, the work runs whenever the server is idle. A library's first day builds quick previews first and spreads intro detection over the following nights, except for shows someone plays.
 
-### 2026-07-29 (0.9.24)
-- Dolby Vision profile 7 files now play on Apple TV.
-- FillView finds the real picture inside a letterboxed file, so Zoom to Fill works on baked-in black bars.
-- Discover rebuilt, with close to thirty lists and one pair of tofa ratings everywhere.
+### 0.13.3
+- tofa now finds the "Previously on" recap at the start of an episode, and the player offers Skip Recap, just like Skip Intro. Choose Ask, Skip or Play for recaps in How you like to watch.
+- Intro detection is more accurate and an intro skip no longer runs into the programme. New and replaced episodes get the new detection as they are analysed.
+- Watch past programmes on the web. Channels with catch-up show a play mark in the guide, the Day menu goes back up to 7 days, and Plays until says how long a programme stays available.
 
-### 2026-07-25 (0.9.23)
-- Multiple profiles per account, up to 4, each with its own history, watchlist and recommendations.
-- Parental controls and kids mode, with an age rating limit the server enforces everywhere.
-- HDR titles now play in the browser without being converted first.
-
-### 2026-07-23 (0.9.22)
-- Android TV devices that cannot decode a video at full resolution now get a version scaled to what the hardware handles.
-- Safari is much smoother on big libraries.
+### 0.13.2
+- Add and order backup streams in a channel's Streams section. We try them if the main stream fails, and Channels &gt; Backups helps you find more.
+- Add extra logins in a source's Logins tab and share connection limits through Live Settings &gt; Shared limits. Watching now and Connections show which logins are in use.
+- Use Rules to Keep, Leave out or Rename channels, or automatically add channels from selected groups. Preview changes before saving and choose when missing channels are removed.
   </Changes>
 
   <!-- Hardcoded port: [PORT:x] resolves via published port mappings, which
@@ -83,5 +79,5 @@ tofa is in beta and needs a tofa account. Sign up at https://tofa.tv.</Overview>
        format for path", so Apply fails on every host that leaves it blank.
        Intel/AMD users add the device themselves via "Add another Path, Port,
        Variable, Label or Device"; the README documents both GPU paths. -->
-  <Config Name="ADVERTISED_LAN_IP" Target="ADVERTISED_LAN_IP" Default="" Mode="" Description="Only needed if you switch the container off host networking (bridge/custom network): set it to your Unraid server's LAN IP so devices at home can connect directly. You can also set this later in the app under Settings &gt; Remote Access. With host networking (the default) tofa detects the address automatically and this can stay empty." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="ADVERTISED_LAN_IP" Target="ADVERTISED_LAN_IP" Default="" Mode="" Description="Only needed if you switch the container off host networking (bridge/custom network): set it to your Unraid server's LAN IP so devices at home can connect directly. You can also set this later in the app under Settings &gt; Remote access. With host networking (the default) tofa detects the address automatically and this can stay empty." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 </Container>

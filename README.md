@@ -3,8 +3,8 @@
 [tofa](https://tofa.tv) is a media server for your movies and shows. One
 container runs everything: the server, its own database, automatic backups, and
 its own video engine for hardware transcoding. Point it at your media, claim the
-server with your tofa account, and watch on the web, Apple TV, iPhone, iPad,
-Android TV, and Windows.
+server with your tofa account, and watch on any tofa app (the list is on
+[tofa.tv](https://tofa.tv)).
 
 tofa is in beta. You need a tofa account to claim a server; you can sign up at
 [tofa.tv](https://tofa.tv).
@@ -128,3 +128,10 @@ usually the fastest route to an answer.
 
 `templates/tofa.xml` is the Community Applications template for the tofa media
 server. Issues with the template itself can be raised here.
+
+## Keeping the listing current
+
+The template's Changes, Date and the platform list in its Overview are
+generated: run `python3 scripts/sync-template.py --tofa ../tofa --connect
+../tofa-connect` with every server release (both repos are read at
+origin/main), and `--check` to see whether the listing is behind.
