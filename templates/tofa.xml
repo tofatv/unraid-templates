@@ -37,7 +37,7 @@ tofa is in beta and needs a tofa account. Sign up at https://tofa.tv.</Overview>
   <Category>MediaApp:Video MediaServer:Video</Category>
   <ExtraSearchTerms>media server movies tv shows streaming transcoding plex jellyfin alternative</ExtraSearchTerms>
   <Requires>A tofa account, from https://tofa.tv. x86-64 or ARM64 Unraid host.</Requires>
-  <License>Proprietary, free to use during beta</License>
+  <License>Proprietary, free to use</License>
   <Beta>true</Beta>
   <MinVer>6.10</MinVer>
   <Date>2026-11-22</Date>
