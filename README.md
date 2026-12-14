@@ -14,19 +14,13 @@ tofa is in beta. You need a tofa account to claim a server; you can sign up at
 Install **tofa** from the Apps tab. Two settings are worth understanding before
 you click Apply, and both are filled in for you by default:
 
-- **Config (`/data`) defaults to `/mnt/cache/appdata/tofa`.** tofa runs its own
-  database in there, and databases do a lot of small writes. Paths under
-  `/mnt/user` go through Unraid's share layer, which adds overhead to every one
-  of those writes, even when the share lives on your cache pool. Pointing tofa
-  at the pool directly avoids that.
-
-  **Check the pool name before you click Apply.** That default assumes your
-  pool is called `cache`. If yours is called something else, change the path to
-  match it, for example `/mnt/main_cache/appdata/tofa`. Unraid does not fail on
-  a path that does not exist. It creates the folder on its RAM-backed root
-  instead, the container starts, everything looks normal, and the whole
-  database is gone the next time the server reboots. Your pool names are on the
-  Main tab.
+- **Config (`/data`) defaults to `/mnt/user/appdata/tofa`.** This uses
+  Unraid's `appdata` share regardless of your pool name. Check that the array
+  is running and the share is available before starting tofa. Keep the share
+  on a fast pool. For better database performance, enable exclusive access
+  for the share if it qualifies, or use the actual pool path shown on the
+  Main tab. A path under a nonexistent pool can put your data in RAM.
+  Existing installations keep their saved Config path.
 - **Media (`/media`) defaults to `/mnt/user/media`.** Point this at wherever
   your library lives. Set the mode to Read Only if tofa should never delete
   files from disk.
@@ -87,29 +81,27 @@ survive updates.
   click Apply. Unraid also saves your own copy of the template once you have
   applied it, so an install that already failed keeps the row until you remove
   it by hand.
-- **tofa says your data is not being saved.** The folder mapped to `/data` is
-  in memory rather than on a disk, so everything tofa stores goes away on the
-  next reboot. The usual cause is a pool name that is not `cache`: the default
-  path `/mnt/cache/appdata/tofa` never existed, and Unraid created it on its
-  RAM-backed root. Run `ls /mnt` on the host to see your real pool names. Copy
-  your existing data across before you change anything, and stop tofa first so
-  the database is not copied mid-write: stop the container from the Docker tab,
-  then run `docker cp tofa:/data/. /mnt/main_cache/appdata/tofa/` and
-  `chown -R nobody:users /mnt/main_cache/appdata/tofa`. Then edit the container,
-  point Config at the real pool path, and start it again. Do this before the
-  next reboot, which is what takes the RAM copy with it. Community Applications
-  serves its own cached copy of this template, so a fresh install can still
-  offer the older description for a day or two after we change it.
+- **tofa says your data is not being saved.** Older templates defaulted
+  to `/mnt/cache/appdata/tofa`. On a host without a pool named `cache`,
+  that path can be in RAM and disappear on reboot. Check the saved Config
+  path even if Community Applications shows the new default.
+  If your data is in RAM, stop the container before rebooting and leave it
+  in place. Confirm that `/mnt/user/appdata` is on persistent storage. Copy
+  the contents of the existing Config folder into a new, empty folder on
+  that share, preserving ownership and permissions. Verify the copy before
+  pointing Config at the new folder and starting tofa. Check your library
+  and settings before rebooting. Never merge two database folders.
 - **The container stops right after starting.** Check its log from the Docker
   tab. If you see a permissions message, confirm `PUID` and `PGID` are set to
-  99 and 100 and that your appdata path is a real disk path like
-  `/mnt/cache/appdata/tofa`.
+  99 and 100 and that your appdata path is `/mnt/user/appdata/tofa` or a real
+  pool path.
 - **My media isn't showing up.** Check that the `/media` mapping points at the
   right share and that the `nobody` user can read those files. Files moved onto
   the array by other tools occasionally end up with odd ownership; Unraid's
   *New Permissions* tool on the Tools tab resets a share to `nobody:users`.
-- **Playback stutters on big files.** Set up hardware transcoding above, and
-  keep tofa's appdata on a pool device rather than `/mnt/user`.
+- **Playback stutters on big files.** Set up hardware transcoding above. Keep
+  the `appdata` share on a fast pool and enable exclusive access, or map Config
+  directly to that pool.
 - **Port 33333 is already in use.** Something else on the host claimed it. Stop
   that service, or switch the container off host networking and map a different
   port. Off host networking tofa cannot detect your server's address by itself,
